@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progetto demo | Agata Loiudice</title>
+<meta name="description" content="Dall’email al gestionale con il controllo di una persona: demo e codice su GitHub.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Progetto demo | Agata Loiudice">
+<meta property="og:description" content="Dall’email al gestionale con il controllo di una persona: demo e codice su GitHub.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101c46'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white'>AL</text></svg>">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<!-- MENU e PIÈ DI PAGINA sono ripetuti in ogni pagina: se li modifichi, aggiornali in tutti i file HTML -->
+<header><nav class="contenitore" aria-label="Principale"><a class="marchio" href="index.html">Agata Loiudice</a><div><a href="index.html#servizi">Servizi</a><a href="demo.html" aria-current="page">Progetti</a><a href="riconosci.html">Demo AI</a><a href="index.html#metodo">Metodo</a><a href="index.html#percorso">Percorso</a><a class="cta" href="index.html#contatti">Contattami</a></div></nav></header>
+<main id="contenuto">
+<noscript><p class="contenitore">Attiva JavaScript per usare le parti interattive di questa pagina.</p></noscript>
+<!-- Sezione: apertura -->
+<section class="apertura"><div class="contenitore">
+<h1>Dall’email al gestionale, senza perdere il controllo</h1>
+<p class="guida">Un documento di assunzione viene letto, controllato da una persona e solo dopo registrato.</p>
+</div></section>
+
+<!-- Sezione: progetti -->
+<section id="progetti" class="contenitore">
+<h2>Il codice su GitHub</h2>
+<div id="lista"></div>
+</section>
+
+<!-- Sezione: demo -->
+<section id="demo" class="colorata"><div class="contenitore">
+<h2>Come funziona</h2>
+<p class="nota">Simulazione con dati inventati: nessuna AI o gestionale è collegato.</p>
+<div class="scelte" data-titolo="passo-titolo" data-testo="passo-testo">
+<button type="button" aria-pressed="true" data-titolo="Ricezione" data-testo="Arriva un’email: Mario Esempio inizierà come magazziniere dal 1° marzo.">1. Ricezione</button>
+<button type="button" aria-pressed="false" data-titolo="Lettura" data-testo="L’AI propone i dati letti. In questo esempio sbaglia la data.">2. Lettura</button>
+<button type="button" aria-pressed="false" data-titolo="Controllo" data-testo="Una persona confronta i dati con il documento e li corregge.">3. Controllo</button>
+<button type="button" aria-pressed="false" data-titolo="Registrazione" data-testo="Solo dopo la conferma i dati entrano nel gestionale.">4. Registrazione</button>
+</div>
+<div class="pannello" aria-live="polite"><h3 id="passo-titolo">Ricezione</h3><p id="passo-testo">Arriva un’email: Mario Esempio inizierà come magazziniere dal 1° marzo.</p></div>
+<h3 class="prova">Ora controlla tu</h3>
+<p>Il documento dice 1° marzo, ma la data proposta è sbagliata. Correggila e conferma.</p>
+<form id="verifica"><label>Data di inizio<input id="d-data" value="1° maggio" required></label><button class="pulsante">Conferma e registra</button></form>
+<p id="esito" role="status"></p>
+</div></section>
+</main>
+<footer><div class="contenitore">© 2026 Agata Loiudice. Automazione dei processi con cloud e AI.</div></footer>
+<script src="script.js"></script>
+<script src="progetti.js"></script>
+</body>
+</html>

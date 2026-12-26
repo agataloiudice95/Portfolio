@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: riconoscimento documenti | Agata Loiudice</title>
+<meta name="description" content="Carica un documento di prova e l’AI ne riconosce il tipo, direttamente nel browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demo: riconoscimento documenti">
+<meta property="og:description" content="Carica un documento di prova e l’AI ne riconosce il tipo, direttamente nel browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101c46'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white'>AL</text></svg>">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<!-- MENU e PIÈ DI PAGINA sono ripetuti in ogni pagina: se li modifichi, aggiornali in tutti i file HTML -->
+<header><nav class="contenitore" aria-label="Principale"><a class="marchio" href="index.html">Agata Loiudice</a><div><a href="index.html#servizi">Servizi</a><a href="demo.html">Progetti</a><a href="riconosci.html" aria-current="page">Demo AI</a><a href="index.html#metodo">Metodo</a><a href="index.html#percorso">Percorso</a><a class="cta" href="index.html#contatti">Contattami</a></div></nav></header>
+<main id="contenuto">
+<noscript><p class="contenitore">Attiva JavaScript per usare le parti interattive di questa pagina.</p></noscript>
+<!-- Sezione: apertura -->
+<section class="apertura"><div class="contenitore">
+<h1>Carica un documento, l’AI capisce di cosa si tratta</h1>
+<p class="guida">Fatture, ordini, contratti, curriculum: l’AI propone il tipo, tu controlli e decidi. Il file resta sul tuo dispositivo.</p>
+</div></section>
+<!-- Sezione: contenitore -->
+<section class="contenitore">
+<label class="carica">Scegli un PDF o un file di testo (massimo 5 MB)<input type="file" id="file" accept=".pdf,.txt" disabled></label>
+<p class="nota">Versione dimostrativa: può sbagliare. Usa documenti di prova, senza dati personali reali. Legge le prime 3 pagine; scansioni e foto non sono supportate.</p>
+<!-- Questo avviso resta visibile solo se riconosci.js non parte -->
+<p id="stato-ai" role="status">Avvio della demo… Se questo messaggio resta, ricarica la pagina. La demo non funziona aprendo il file con un doppio clic.</p>
+<div id="risultato" class="pannello" hidden>
+<h2 id="proposta"></h2>
+<dl id="dati"></dl>
+<label>Tipo di documento <select id="tipo"></select></label>
+<p><button type="button" class="pulsante" id="conferma">Conferma</button></p>
+<p id="esito" role="status"></p>
+</div>
+</section>
+<!-- Sezione: colorata -->
+<section class="colorata"><div class="contenitore">
+<h2>Lo vorresti sui tuoi documenti?</h2>
+<p><a class="pulsante" href="index.html#contatti">Raccontami il tuo processo</a></p>
+</div></section>
+</main>
+<footer><div class="contenitore">© 2026 Agata Loiudice. Automazione dei processi con cloud e AI.</div></footer>
+<script type="module" src="riconosci.js"></script>
+</body>
+</html>
