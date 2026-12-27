@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: document recognition | Agata Loiudice</title>
+<meta name="description" content="Upload a test document and the AI recognises its type, right in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demo: document recognition">
+<meta property="og:description" content="Upload a test document and the AI recognises its type, right in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101c46'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white'>AL</text></svg>">
+<link rel="stylesheet" href="../stile.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Skip to content</a>
+<!-- Menu and footer are repeated on every page -->
+<header><nav class="contenitore" aria-label="Main"><a class="marchio" href="index.html">Agata Loiudice <small>Applied Computer Science</small></a><div><a href="index.html#servizi">Services</a><a href="demo.html">Use cases</a><a href="riconosci.html" aria-current="page">AI demo</a><a href="index.html#metodo">Method</a><a href="index.html#percorso">Experience</a><a class="cta" href="index.html#contatti">Contact me</a><a href="../riconosci.html" lang="it" hreflang="it">IT</a></div></nav></header>
+<main id="contenuto">
+<noscript><p class="contenitore">Enable JavaScript to use the interactive parts of this page.</p></noscript>
+<!-- Sezione: apertura -->
+<section class="apertura"><div class="contenitore">
+<h1>Upload a document, the AI works out what it is</h1>
+<p class="guida">Invoices, orders, contracts, CVs: the AI suggests the type, you check and decide. The file stays on your device.</p>
+</div></section>
+<!-- Sezione: contenitore -->
+<section class="contenitore">
+<label class="carica">Choose a PDF or text file (5 MB max)<input type="file" id="file" accept=".pdf,.txt" disabled></label>
+<p class="nota">Demo version: it can be wrong. Use test documents with no real personal data. It reads the first 3 pages; scans and photos are not supported.</p>
+<!-- Questo avviso resta visibile solo se riconosci.js non parte -->
+<p id="stato-ai" role="status">Starting the demo… If this message stays, reload the page and check your connection.</p>
+<div id="risultato" class="pannello" hidden>
+<h2 id="proposta"></h2>
+<dl id="dati"></dl>
+<label>Document type <select id="tipo"></select></label>
+<p><button type="button" class="pulsante" id="conferma">Confirm</button></p>
+<p id="esito" role="status"></p>
+</div>
+</section>
+<!-- Sezione: colorata -->
+<section class="colorata"><div class="contenitore">
+<h2>Want this for your documents?</h2>
+<p><a class="pulsante" href="index.html#contatti">Tell me about your process</a></p>
+</div></section>
+</main>
+<footer><div class="contenitore">© 2026 Agata Loiudice. Applied computer science, data management and business process automation.</div></footer>
+<script src="../regole.js"></script>
+<script src="riconosci.js"></script>
+</body>
+</html>
