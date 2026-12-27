@@ -1,0 +1,105 @@
+@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+
+/* Colori: cambia qui la palette (tema chiaro e, sotto, scuro) */
+:root{--sfondo:#fbfcff;--tinta:#eef1fb;--carta:#fff;--testo:#101c46;--secondario:#525d7e;--accento:#2b47d9;--su-accento:#fff;--segnale:#0b7a63;--linea:#d8ddef;--notte:#101c46;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--sfondo:#0b1230;--tinta:#111a3f;--carta:#17214b;--testo:#eef1ff;--secondario:#b5bee0;--accento:#9aabff;--su-accento:#0b1230;--segnale:#5fdcbc;--linea:#2d3968;--notte:#1b2760;color-scheme:dark}}
+
+/* Base e titoli */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sfondo);color:var(--testo);font:17px/1.65 "Instrument Sans",system-ui,sans-serif}
+a{color:var(--accento)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.5rem,6vw,4.2rem);max-width:14ch}
+h2{font-size:clamp(1.8rem,3.5vw,2.5rem);max-width:22ch}
+h3{font-size:1.3rem}
+:focus-visible{outline:3px solid var(--accento);outline-offset:3px}
+
+/* Struttura e menu */
+.contenitore{max-width:1080px;margin-inline:auto;padding-inline:24px}
+section{padding-block:80px;scroll-margin-top:80px}
+header{position:sticky;top:0;z-index:10;background:var(--sfondo);border-bottom:1px solid var(--linea)}
+nav,nav div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+nav{justify-content:space-between;padding-block:14px}
+nav a{text-decoration:none;color:var(--testo);font-weight:500}
+nav a[aria-current]{box-shadow:0 2px var(--accento)}
+.marchio{font:700 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
+nav .cta{border:1.5px solid var(--testo);border-radius:8px;padding:6px 14px}
+
+/* Apertura ed esempio visivo */
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:center}
+.guida{font-size:1.2rem;color:var(--secondario);max-width:52ch}
+.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:32px}
+.secondario{font-weight:600}
+.pulsante{display:inline-block;padding:14px 24px;border:0;border-radius:8px;background:var(--accento);color:var(--su-accento);font:600 1rem "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.flusso-vivo{margin:0}
+.foglio,.scheda{background:var(--carta);border:1px solid var(--linea);padding:20px 24px}
+.foglio{width:85%;transform:rotate(-2deg);border-radius:4px}
+.scheda{position:relative;width:88%;margin:-6px 0 0 auto;border-radius:16px;box-shadow:0 24px 60px -24px rgba(43,71,217,.45)}
+small,figcaption{color:var(--secondario);font-size:.85rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px}
+dt{color:var(--secondario)}dd{margin:0;font-weight:600}
+.ok{color:var(--segnale);font-weight:600;border-top:1px solid var(--linea);padding-top:12px;margin-bottom:0}
+.ok::before{content:"✓ "}
+figcaption{margin-top:12px;text-align:right}
+
+/* Pulsanti, riquadri e sezioni */
+.scelte{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.scelte button{font:500 1rem "Instrument Sans",system-ui,sans-serif;cursor:pointer;padding:12px 18px;border:1px solid var(--linea);border-radius:8px;background:var(--carta);color:var(--testo)}
+.scelte button[aria-pressed="true"]{background:var(--testo);border-color:var(--testo);color:var(--sfondo)}
+.pannello,.progetto{background:var(--carta);border:1px solid var(--linea);border-radius:16px;padding:28px 32px}
+.pannello{min-height:160px}
+.passi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;padding:0;margin:40px 0;counter-reset:p;list-style:none}
+.passi li{border-top:2px solid var(--accento);padding-top:16px;counter-increment:p}
+.passi li::before{content:counter(p);font:700 2.5rem "Bricolage Grotesque",sans-serif;color:var(--accento)}
+.patto{max-width:none}
+.futuro{background:var(--notte);color:#fff}
+.futuro p{max-width:56ch;margin-bottom:28px}
+.pulsante.chiaro{background:#fff;color:#101c46}
+.colorata,.apertura{background:var(--tinta)}
+.riga{border-top:1px solid var(--linea);padding:20px 0}
+summary{cursor:pointer;font-weight:600}
+.nota,footer{color:var(--secondario)}
+footer{padding-block:32px;font-size:.9rem}
+
+/* Moduli */
+form{display:grid;gap:16px;max-width:560px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--linea);border-radius:8px;font:inherit;background:var(--carta);color:var(--testo)}
+form button{justify-self:start}
+.prova{margin-top:48px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Demo AI */
+.carica{display:block;font-weight:600;border:2px dashed var(--accento);border-radius:16px;padding:32px;background:var(--carta)}
+.carica input{display:block;margin-top:12px}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--linea);background:var(--carta);color:var(--testo);max-width:100%}
+
+/* Accessibilità e schermi piccoli */
+.salta{position:absolute;left:-999px}
+.salta:focus{left:8px;top:8px;z-index:20;background:var(--carta);padding:8px 12px}
+.futuro :focus-visible{outline-color:#fff}
+input,textarea,select{border-color:var(--secondario)}
+@media (max-width:640px){header{position:static}section{padding-block:48px;scroll-margin-top:0}}
+
+/* Marchio, cruscotto e riga di sintesi */
+.marchio small{display:block;font:500 .8rem "Instrument Sans",system-ui,sans-serif}
+progress{width:100%;accent-color:var(--accento)}
+section.fatti{padding-block:32px}
+.fatti dl{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:0}
+.fatti div{border-top:2px solid var(--accento);padding-top:12px}
+
+/* Casi d'uso */
+.casi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.casi h2{grid-column:1/-1}
+
+/* Prenotazione call */
+.opzioni{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:24px}
+.opzioni button{font:500 1rem "Instrument Sans",system-ui,sans-serif;padding:12px 6px;border:1px solid var(--linea);border-radius:8px;background:var(--carta);color:var(--testo);cursor:pointer}
+.opzioni button[aria-pressed="true"]{background:var(--accento);border-color:var(--accento);color:var(--su-accento)}
+#modulo .azioni{margin-top:0;gap:12px}
+#modulo h3,#modulo .opzioni{margin:0}
