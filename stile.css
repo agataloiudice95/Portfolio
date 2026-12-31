@@ -32,6 +32,8 @@ nav .cta{border:1.5px solid var(--testo);border-radius:8px;padding:6px 14px}
 
 /* Apertura ed esempio visivo */
 .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:center}
+.occhiello{display:block;font:600 1.05rem/1.4 "Instrument Sans",system-ui,sans-serif;letter-spacing:0;color:var(--accento);margin-bottom:14px}
+.sottotitolo{font:600 clamp(1.35rem,2.4vw,1.8rem)/1.25 "Bricolage Grotesque",system-ui,sans-serif;max-width:30ch;margin:0 0 16px}
 .guida{font-size:1.2rem;color:var(--secondario);max-width:52ch}
 .azioni{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:32px}
 .secondario{font-weight:600}
@@ -65,6 +67,17 @@ figcaption{margin-top:12px;text-align:right}
 summary{cursor:pointer;font-weight:600}
 .nota,footer{color:var(--secondario)}
 footer{padding-block:32px;font-size:.9rem}
+
+/* Foto, contatto e casi dimostrativi */
+.chi{display:flex;gap:20px;align-items:center;margin-top:28px}
+.chi img{width:120px;height:120px;border-radius:50%;background:var(--carta);border:2px solid var(--accento);flex:none}
+.chi p{margin:0}
+fieldset{border:1px solid var(--linea);border-radius:8px;padding:12px;display:grid;gap:10px;min-width:0}
+.chip{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{width:auto;margin-right:6px}
+.specchietto b{display:block;font-size:1.2rem}
+.caso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:24px 0}
+.trappola{position:absolute;left:-999px}
 
 /* Moduli */
 form{display:grid;gap:16px;max-width:560px}

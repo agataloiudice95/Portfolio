@@ -21,9 +21,18 @@
 <section class="apertura"><div class="contenitore due">
 <div>
 <h1>From raw data to clear decisions</h1>
-<p class="guida"><strong>I’m an IT consultant specialising in data management and business process automation.</strong></p>
-<p class="guida">I process images, documents, files and other formats: I classify them with AI and build custom Python ETL scripts. You see how your business is doing in a structured way, with growth goals monitored in real time.</p>
-<div class="azioni"><a class="pulsante" href="#contatti">Book a call</a><a class="secondario" href="riconosci.html">Try the AI demo</a></div>
+<p class="motto">Take a more organised lead of your business</p>
+<p class="guida">Picture a helper that keeps an eye on what you now check by hand or from memory. We analyse your activities and constantly monitor the results of the work with end-to-end solutions.</p>
+<p><strong>I’m an IT consultant specialising in data management and business process automation.</strong></p>
+<h2 class="domanda">What do you keep an eye on today?</h2>
+<div class="scelte" data-titolo="occhio-titolo" data-testo="occhio-testo">
+<button type="button" aria-pressed="true" data-titolo="Money in and out" data-testo="See who owes you and what goes out in the coming weeks, before cash gets tight.">Cash flow</button>
+<button type="button" aria-pressed="false" data-titolo="Stock" data-testo="An alert shows what is running out and what isn’t moving, so you order with the numbers in front of you.">Stock</button>
+<button type="button" aria-pressed="false" data-titolo="Deadlines" data-testo="Invoices, renewals and filings in one list, with reminders to whoever has to act.">Deadlines</button>
+<button type="button" aria-pressed="false" data-titolo="Customers" data-testo="Unanswered requests and quotes stay highlighted until someone follows up.">Customers</button>
+</div>
+<div class="risposta" aria-live="polite"><strong id="occhio-titolo">Money in and out</strong><p id="occhio-testo">See who owes you and what goes out in the coming weeks, before cash gets tight.</p></div>
+<div class="azioni"><a class="pulsante" href="#contatti">Book a call</a><a class="secondario" href="#calcolo">Estimate your time at stake</a><a class="secondario" href="riconosci.html">Try the AI demo</a></div>
 </div>
 <figure class="flusso-vivo">
 <div class="foglio"><small>Raw data</small><p>Photos, PDFs, spreadsheets, emails</p></div>
@@ -47,12 +56,12 @@
 <h2>Where do you want to start?</h2>
 <p class="guida">Pick the sentence that sounds most like you.</p>
 <div class="scelte" data-titolo="bisogno-titolo" data-testo="bisogno-testo">
-<button type="button" aria-pressed="true" data-titolo="AI classification" data-testo="You get files and images catalogued, data extracted and doubtful cases flagged for review.">My data is a mess</button>
-<button type="button" aria-pressed="false" data-titolo="Custom Python ETL" data-testo="You get scripts that extract, clean and load data into your systems, with error checks and instructions.">I copy data by hand</button>
-<button type="button" aria-pressed="false" data-titolo="Dashboards and goals" data-testo="You get an organised view of the business, with indicators and growth goals updated in real time.">I can’t see how we’re doing</button>
-<button type="button" aria-pressed="false" data-titolo="Process analysis" data-testo="You get a map of activities and priorities: what to automate now and what not.">I don’t know where to start</button>
+<button type="button" aria-pressed="true" data-titolo="AI classification" data-testo="You get files and images catalogued, data extracted and doubtful cases flagged for review. My role: I define with you which information you need to decide.">My data is a mess</button>
+<button type="button" aria-pressed="false" data-titolo="Custom Python ETL" data-testo="You get scripts that extract, clean and load data into your systems, with error checks and instructions. My role: I connect your tools and free up the time of whoever copies data.">I copy data by hand</button>
+<button type="button" aria-pressed="false" data-titolo="Dashboards and goals" data-testo="You get an organised view of the business, with indicators and growth goals updated in real time. My role: I turn your goals into a few numbers to follow.">I can’t see how we’re doing</button>
+<button type="button" aria-pressed="false" data-titolo="Process analysis" data-testo="You get a map of activities and priorities: what to automate now and what not. My role: I help you choose where to invest first.">I don’t know where to start</button>
 </div>
-<div class="pannello" aria-live="polite"><h3 id="bisogno-titolo">AI classification</h3><p id="bisogno-testo">You get files and images catalogued, data extracted and doubtful cases flagged for review.</p></div>
+<div class="pannello" aria-live="polite"><h3 id="bisogno-titolo">AI classification</h3><p id="bisogno-testo">You get files and images catalogued, data extracted and doubtful cases flagged for review. My role: I define with you which information you need to decide.</p></div>
 </section>
 
 <!-- Sezione: metodo -->
@@ -92,6 +101,17 @@
 <p>Prefer to write directly? I’m on <a href="https://www.linkedin.com/in/agata-loiudice-427447162/">LinkedIn</a>.</p></div>
 <form id="modulo">
 <label>Your name<input id="nome" required maxlength="80" autocomplete="name"></label>
+<fieldset><legend>My business is in</legend><div class="chip"><label><input type="radio" name="impresa" value="Retail" checked><span>Retail</span></label><label><input type="radio" name="impresa" value="Tourism and hospitality"><span>Tourism and hospitality</span></label><label><input type="radio" name="impresa" value="Agri-food"><span>Agri-food</span></label><label><input type="radio" name="impresa" value="Crafts and construction"><span>Crafts and construction</span></label></div></fieldset>
+<fieldset><legend>What I can’t afford is</legend><div class="chip"><label><input type="radio" name="priorita" value="Running out of cash" checked><span>Running out of cash</span></label><label><input type="radio" name="priorita" value="Losing a customer"><span>Losing a customer</span></label><label><input type="radio" name="priorita" value="Getting stock wrong"><span>Getting stock wrong</span></label><label><input type="radio" name="priorita" value="Missing a deadline"><span>Missing a deadline</span></label></div></fieldset>
+<fieldset id="calcolo"><legend>How much time does the task take?</legend><div class="chip"><label><input type="radio" name="periodo" value="settimana" checked><span>Per week</span></label><label><input type="radio" name="periodo" value="mese"><span>Per month</span></label></div>
+<label>Hours spent<input type="number" id="ore" min="1" max="40" value="5" inputmode="numeric"></label><input type="range" id="ore-barra" min="1" max="40" value="5" aria-label="Hours spent">
+<label>Hourly cost of the person or team (€)<input type="number" id="costo" min="1" max="500" value="20" inputmode="decimal"></label><input type="range" id="costo-barra" min="10" max="150" value="20" aria-label="Hourly cost">
+</fieldset>
+<div class="specchietto" aria-live="polite">
+<p>Time at stake today<b id="oggi">230 hours a year, about €4,600</b></p>
+<p class="recupero">If you recovered about 70%<b id="recupero">161 hours a year, about €3,220</b></p>
+<small id="base">Estimate based on your numbers, over 46 weeks. This is time spent, not a guaranteed saving.</small>
+</div>
 <label>The task to simplify<textarea id="messaggio" rows="4" required maxlength="1000"></textarea></label>
 <h3>Call day (30 minutes)</h3><div class="opzioni"></div>
 <h3>Time (Italian time)</h3><div class="opzioni"></div>

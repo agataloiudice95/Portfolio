@@ -36,6 +36,37 @@ const FESTIVI = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", 
   }
   ORARI.forEach((o) => aggiungi(orari, "ora", o, o));
 
+  // CALCOLO del tempo in gioco: solo nelle pagine che hanno i relativi campi.
+  const QUOTA = 0.7; // ipotesi di tempo recuperabile: cambiala qui
+  let riepilogo = "";
+  const ore = document.getElementById("ore"), costo = document.getElementById("costo");
+  if (ore && costo) {
+    const oreBarra = document.getElementById("ore-barra"), costoBarra = document.getElementById("costo-barra");
+    const scelto = (nome) => box.querySelector(`input[name="${nome}"]:checked`).value;
+    const num = (v) => Math.round(v).toLocaleString("it-IT");
+    const calcola = () => {
+      const mese = scelto("periodo") === "mese";
+      const h = Math.max(0, Number(ore.value) || 0), c = Math.max(0, Number(costo.value) || 0);
+      const annue = h * (mese ? 11 : 46);
+      const frase = (q) => `${num(annue * q)} ore l’anno, circa ${num(annue * q * c)} €`;
+      document.getElementById("oggi").textContent = frase(1);
+      document.getElementById("recupero").textContent = frase(QUOTA);
+      document.getElementById("base").textContent = `Stima sui tuoi numeri, su ${mese ? "11 mesi" : "46 settimane"}. È tempo impiegato, non un risparmio garantito.`;
+      riepilogo = `La mia impresa è: ${scelto("impresa")}.\nNon posso permettermi: ${scelto("priorita").toLowerCase()}.\nAll’attività dedico ${h} ore ${mese ? "al mese" : "a settimana"}, con un costo orario di ${c} €.\nTempo in gioco: ${frase(1)}.\nScenario con il ${QUOTA * 100}% recuperato (ipotesi da verificare): ${frase(QUOTA)}.`;
+    };
+    [[ore, oreBarra], [costo, costoBarra]].forEach(([campo, barra]) => {
+      campo.addEventListener("input", () => { barra.value = campo.value; });
+      barra.addEventListener("input", () => { campo.value = barra.value; });
+    });
+    box.querySelectorAll('input[name="periodo"]').forEach((r) => r.addEventListener("change", () => {
+      ore.max = oreBarra.max = r.value === "mese" ? 160 : 40;
+      oreBarra.value = ore.value;
+    }));
+    box.addEventListener("input", calcola);
+    box.addEventListener("change", calcola);
+    calcola();
+  }
+
   // Se il visitatore modifica il testo, la bozza precedente non vale più.
   box.addEventListener("input", () => { bozza.hidden = true; esito.textContent = ""; });
   box.addEventListener("submit", (evento) => {
@@ -43,7 +74,7 @@ const FESTIVI = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", 
     const nome = document.getElementById("nome").value.trim();
     const messaggio = document.getElementById("messaggio").value.trim();
     if (!nome || !messaggio || !scelta.giorno || !scelta.ora) { esito.textContent = t.scegli; return; }
-    const testo = t.msg(nome, messaggio, scelta.giorno, scelta.ora);
+    const testo = t.msg(nome, riepilogo ? `${messaggio}\n\n${riepilogo}\n` : messaggio, scelta.giorno, scelta.ora);
     bozza.value = testo;
     bozza.hidden = false;
     if (evento.submitter?.value === "mail") {
