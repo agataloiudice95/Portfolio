@@ -3,6 +3,10 @@
 
 // Inserisci la tua email. Se resta vuota, il messaggio va copiato su LinkedIn.
 const EMAIL = "agata.loiudice.95@gmail.com";
+// Indirizzo del Worker Cloudflare (vedi README). Vuoto = il visitatore invia da WhatsApp.
+const INVIO_URL = "";
+// Numero per il link WhatsApp di riserva (solo cifre, con prefisso). È pubblico.
+const WHATSAPP = "393388658402";
 const el = (id) => document.getElementById(id);
 
 // PULSANTI SELEZIONABILI: i testi stanno nell'HTML (data-titolo, data-testo),

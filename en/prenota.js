@@ -7,8 +7,12 @@ const FESTIVI = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", 
   if (!box) return;
   const en = document.documentElement.lang === "en";
   const t = en
-    ? { scegli: "Enter your name and message, then choose a day and a time.", msg: (n, m, g, o) => `Hi Agata, I’m ${n}.\n${m}\nI’d like a 30-minute call on ${g} at ${o} (Italian time).`, mail: "Your email app should open: press send. If it doesn’t, copy the text below.", copia: "Message copied: paste it into a LinkedIn message.", mano: "Copy the text below and send it on LinkedIn.", oggetto: "Intro call request" }
-    : { scegli: "Scrivi nome e messaggio, poi scegli giorno e orario.", msg: (n, m, g, o) => `Ciao Agata, sono ${n}.\n${m}\nVorrei fissare una call di 30 minuti ${g} alle ${o} (ora italiana).`, mail: "Si apre la tua app di posta: premi invia. Se non si apre, copia il testo qui sotto.", copia: "Messaggio copiato: incollalo in un messaggio su LinkedIn.", mano: "Copia il testo qui sotto e invialo su LinkedIn.", oggetto: "Richiesta call conoscitiva" };
+    ? { scegli: "Enter your name and message, then choose a day and a time.", msg: (n, m, g, o) => `Hi Agata, I’m ${n}.\n${m}\nI’d like a 30-minute call on ${g} at ${o} (Italian time).`, oggetto: "Intro call request",
+        prefisso: "Check the prefix: + followed by 1 to 3 digits.", numero: "The number must be exactly 10 digits, with no letters, spaces or symbols.", mail: "Enter a valid email address.", profilo: "Enter your LinkedIn name or profile link.",
+        invio: "Sending…", inviato: "Request sent. I’ll reply on WhatsApp to confirm.", wa: "To send it, press send in WhatsApp.", apriWa: "Open WhatsApp", avviso: (e) => `To book, send me this message by email at ${e}`, posta: "Copy the message below and email it to me.", in: "Copy the message and send it to me on LinkedIn.", apriIn: "Open my LinkedIn profile", copiato: "Message copied." }
+    : { scegli: "Scrivi nome e messaggio, poi scegli giorno e orario.", msg: (n, m, g, o) => `Ciao Agata, sono ${n}.\n${m}\nVorrei fissare una call di 30 minuti ${g} alle ${o} (ora italiana).`, oggetto: "Richiesta call conoscitiva",
+        prefisso: "Controlla il prefisso: + seguito da 1 a 3 cifre.", numero: "Il numero deve avere esattamente 10 cifre, senza lettere, spazi o simboli.", mail: "Inserisci un indirizzo email valido.", profilo: "Scrivi il tuo nome o il link del profilo LinkedIn.",
+        invio: "Invio in corso…", inviato: "Richiesta inviata. Ti rispondo su WhatsApp per confermare.", wa: "Per inviarla, premi invia su WhatsApp.", apriWa: "Apri WhatsApp", avviso: (e) => `Per prenotare, scrivimi una email con questo messaggio a ${e}`, posta: "Copia il messaggio qui sotto e inviamelo per email.", in: "Copia il messaggio e inviamelo su LinkedIn.", apriIn: "Apri il mio profilo LinkedIn", copiato: "Messaggio copiato." };
   const LINKEDIN = "https://www.linkedin.com/in/agata-loiudice-427447162/";
   const [giorni, orari] = box.querySelectorAll(".opzioni");
   const esito = document.getElementById("stato"), bozza = document.getElementById("bozza");
@@ -43,22 +47,18 @@ const FESTIVI = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", 
   if (ore && costo) {
     const oreBarra = document.getElementById("ore-barra"), costoBarra = document.getElementById("costo-barra");
     const scelto = (nome) => box.querySelector(`input[name="${nome}"]:checked`).value;
-    const num = (v) => Math.round(v).toLocaleString(en ? "en-GB" : "it-IT");
+    const num = (v) => Math.round(v).toLocaleString("it-IT");
     const calcola = () => {
       const mese = scelto("periodo") === "mese";
       const h = Math.max(0, Number(ore.value) || 0), c = Math.max(0, Number(costo.value) || 0);
       const annue = h * (mese ? 11 : 46);
-      const frase = (q) => en
-        ? `${num(annue * q)} hours a year, about €${num(annue * q * c)}`
-        : `${num(annue * q)} ore l’anno, circa ${num(annue * q * c)} €`;
+      const frase = (q) => en ? `${Math.round(annue * q).toLocaleString("en-GB")} hours a year, about €${Math.round(annue * q * c).toLocaleString("en-GB")}` : `${num(annue * q)} ore l’anno, circa ${num(annue * q * c)} €`;
       document.getElementById("oggi").textContent = frase(1);
       document.getElementById("recupero").textContent = frase(QUOTA);
-      document.getElementById("base").textContent = en
-        ? `Estimate based on your numbers, over ${mese ? "11 months" : "46 weeks"}. This is time spent, not a guaranteed saving.`
-        : `Stima sui tuoi numeri, su ${mese ? "11 mesi" : "46 settimane"}. È tempo impiegato, non un risparmio garantito.`;
+      document.getElementById("base").textContent = en ? `Estimate on your numbers, over ${mese ? "11 months" : "46 weeks"}. It is time spent, not a guaranteed saving.` : `Stima sui tuoi numeri, su ${mese ? "11 mesi" : "46 settimane"}. È tempo impiegato, non un risparmio garantito.`;
       riepilogo = en
-        ? `My business is in: ${scelto("impresa")}.\nWhat I can’t afford: ${scelto("priorita").toLowerCase()}.\nI spend ${h} hours ${mese ? "a month" : "a week"} on the task, at an hourly cost of €${c}.\nTime at stake: ${frase(1)}.\nScenario with ${QUOTA * 100}% recovered (to be verified): ${frase(QUOTA)}.`
-        : `La mia impresa è: ${scelto("impresa")}.\nNon posso permettermi: ${scelto("priorita").toLowerCase()}.\nAll’attività dedico ${h} ore ${mese ? "al mese" : "a settimana"}, con un costo orario di ${c} €.\nTempo in gioco: ${frase(1)}.\nScenario con il ${QUOTA * 100}% recuperato (ipotesi da verificare): ${frase(QUOTA)}.`;
+        ? `Time spent on the task: ${h} hours ${mese ? "a month" : "a week"} at €${c}/hour.\nYearly estimate: ${frase(1)}.`
+        : `Tempo sull’attività: ${h} ore ${mese ? "al mese" : "a settimana"} a ${c} €/ora.\nStima annua: ${frase(1)}.`;
     };
     [[ore, oreBarra], [costo, costoBarra]].forEach(([campo, barra]) => {
       campo.addEventListener("input", () => { barra.value = campo.value; });
@@ -73,23 +73,81 @@ const FESTIVI = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", 
     calcola();
   }
 
-  // Se il visitatore modifica il testo, la bozza precedente non vale più.
-  box.addEventListener("input", () => { bozza.hidden = true; esito.textContent = ""; });
-  box.addEventListener("submit", (evento) => {
+  const $ = (id) => document.getElementById(id);
+  const canale = () => box.querySelector('input[name="canale"]:checked').value;
+  const link = $("collegamento"), avviso = $("avviso");
+  const pulisci = () => { bozza.hidden = link.hidden = true; esito.textContent = ""; };
+  // Mostra solo il campo di recapito del canale scelto.
+  const mostra = () => {
+    $("c-wa").hidden = canale() !== "WhatsApp";
+    $("c-mail").hidden = canale() !== "Email";
+    $("c-in").hidden = canale() !== "LinkedIn";
+  };
+  box.addEventListener("change", (e) => { if (e.target.name === "canale") mostra(); });
+  box.addEventListener("input", pulisci);
+  mostra();
+  const collega = (url, testo) => { link.href = url; link.textContent = testo; link.hidden = false; };
+  const copia = () => (navigator.clipboard?.writeText(bozza.value) ?? Promise.reject())
+    .then(() => { esito.textContent = t.copiato; }, () => bozza.select());
+  $("chiudi").addEventListener("click", () => avviso.close());
+  $("copia").addEventListener("click", () => { avviso.close(); copia(); });
+
+  // Restituisce il recapito se valido, altrimenti segnala il campo e restituisce null.
+  const recapito = () => {
+    const errore = (id, testo) => { esito.textContent = testo; $(id).focus(); return null; };
+    if (canale() === "WhatsApp") {
+      const p = $("prefisso").value.trim(), n = $("numero").value.trim();
+      if (!/^\+\d{1,3}$/.test(p)) return errore("prefisso", t.prefisso);
+      if (!/^\d{10}$/.test(n)) return errore("numero", t.numero);
+      return `${p} ${n}`;
+    }
+    if (canale() === "Email") {
+      const m = $("mail").value.trim();
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? m : errore("mail", t.mail);
+    }
+    return $("profilo").value.trim() || errore("profilo", t.profilo);
+  };
+
+  box.addEventListener("submit", async (evento) => {
     evento.preventDefault();
-    const nome = document.getElementById("nome").value.trim();
-    const messaggio = document.getElementById("messaggio").value.trim();
+    pulisci();
+    if ($("sito").value) return; // campo trappola: lo compilano solo i bot
+    const nome = $("nome").value.trim(), messaggio = $("messaggio").value.trim();
     if (!nome || !messaggio || !scelta.giorno || !scelta.ora) { esito.textContent = t.scegli; return; }
-    const testo = t.msg(nome, riepilogo ? `${messaggio}\n\n${riepilogo}\n` : messaggio, scelta.giorno, scelta.ora);
-    bozza.value = testo;
-    bozza.hidden = false;
-    if (evento.submitter?.value === "mail") {
-      esito.textContent = t.mail;
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(t.oggetto)}&body=${encodeURIComponent(testo)}`;
+    const dove = recapito();
+    if (!dove) return;
+    const scelto = canale();
+    const impresa = box.querySelector('input[name="impresa"]:checked').value;
+    let corpo = `${messaggio}\n\n${en ? "Business" : "Impresa"}: ${impresa}\n${en ? "Reply to me on" : "Rispondimi su"} ${scelto}: ${dove}`;
+    if ($("allega")?.checked) corpo += `\n\n${riepilogo}`;
+    const testo = t.msg(nome, corpo, scelta.giorno, scelta.ora);
+
+    if (scelto === "WhatsApp") {
+      if (INVIO_URL) {
+        const tasto = evento.submitter;
+        tasto.disabled = true;
+        esito.textContent = t.invio;
+        try {
+          const r = await fetch(INVIO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ testo }), signal: AbortSignal.timeout(10000) });
+          if (r.ok) { esito.textContent = t.inviato; return; }
+        } catch { /* rete assente o servizio fermo: si passa al link */ }
+        finally { tasto.disabled = false; }
+      }
+      // Riserva: WhatsApp con il messaggio già scritto, l'invio lo fa il visitatore.
+      esito.textContent = t.wa;
+      collega(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`, t.apriWa);
       return;
     }
-    const copia = navigator.clipboard?.writeText(testo) ?? Promise.reject();
-    window.open(LINKEDIN, "_blank", "noopener");
-    copia.then(() => { esito.textContent = t.copia; }, () => { bozza.select(); esito.textContent = t.mano; });
+    bozza.value = testo;
+    bozza.hidden = false;
+    if (scelto === "Email") {
+      esito.textContent = t.posta;
+      $("avviso-testo").textContent = t.avviso(EMAIL);
+      $("apri-posta").href = `mailto:${EMAIL}?subject=${encodeURIComponent(t.oggetto)}&body=${encodeURIComponent(testo)}`;
+      avviso.showModal();
+      return;
+    }
+    esito.textContent = t.in;
+    collega(LINKEDIN, t.apriIn);
   });
 })();

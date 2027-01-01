@@ -77,7 +77,7 @@ fieldset{border:1px solid var(--linea);border-radius:8px;padding:12px;display:gr
 .chip input{width:auto;margin-right:6px}
 .specchietto b{display:block;font-size:1.2rem}
 .caso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:24px 0}
-.trappola{position:absolute;left:-999px}
+.trappola{position:absolute;left:-9999px;width:1px!important;height:1px;opacity:0}
 
 /* Moduli */
 form{display:grid;gap:16px;max-width:560px}
@@ -116,3 +116,15 @@ section.fatti{padding-block:32px}
 .opzioni button[aria-pressed="true"]{background:var(--accento);border-color:var(--accento);color:var(--su-accento)}
 #modulo .azioni{margin-top:0;gap:12px}
 #modulo h3,#modulo .opzioni{margin:0}
+
+/* Esempi in home */
+section .casi{margin:32px 0 16px}
+.specchietto p{margin:0 0 8px}
+.telefono{display:grid;grid-template-columns:5.5em 1fr;gap:8px}
+#collegamento{overflow-wrap:anywhere}
+dialog{max-width:min(92vw,440px);padding:24px;border:1px solid var(--linea);border-radius:16px;background:var(--carta);color:var(--testo)}
+dialog::backdrop{background:rgba(16,28,70,.6)}
+dialog p{margin-top:0;overflow-wrap:anywhere}
+dialog .azioni{gap:12px;margin:0}
+dialog button.secondario{border:0;background:none;color:var(--accento);font:600 1rem "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+#contatti .due{align-items:start}
